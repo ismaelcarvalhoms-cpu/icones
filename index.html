@@ -37,12 +37,18 @@ function ok(x){return /^https:\/\/script\.google\.com\/macros\/s\/[^\s]+$/.test(
 function go(){var v=document.getElementById('u').value.trim();if(!ok(v)){alert('Link inválido. Cole o link do DESKTOP RBK.');return;}
 location.href=location.pathname+'?u='+encodeURIComponent(v);}
 if(ok(u)){
-  // dentro do app instalado, abre direto; no Safari, espera um instante para dar tempo de adicionar à tela de início
-  var standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-  if(standalone){document.getElementById('abrindo').style.display='block';location.replace(u);}
-  else{document.getElementById('cfg').style.display='block';document.getElementById('u').value=u;
-    document.querySelector('#cfg p').textContent='Link guardado. Agora toque em Compartilhar → Adicionar à Tela de Início (aparecerá o ícone iM).';
-    document.querySelector('#cfg button').textContent='Abrir agora';document.querySelector('#cfg button').onclick=function(){location.href=u;};}
+  var standalone=navigator.standalone===true;
+  if(standalone||q.get('go')==='1'){document.getElementById('abrindo').style.display='block';location.replace(u);}
+  else{
+    document.getElementById('cfg').style.display='block';document.getElementById('u').value=u;
+    var p=document.querySelector('#cfg p'),bt=document.querySelector('#cfg button'),n=4,cancel=false,tm;
+    function ir(){location.replace(u);}
+    function tick(){if(cancel)return;if(n<=0){ir();return;}p.textContent='Abrindo o DESKTOP em '+n+'… (para criar o atalho, toque em "Ficar aqui")';n--;tm=setTimeout(tick,1000);}
+    bt.textContent='Abrir agora';bt.onclick=ir;
+    var fb=document.createElement('button');fb.textContent='Ficar aqui (criar atalho)';fb.style.cssText='margin-top:10px;background:#13222e;color:#e8eef3;border:1px solid #345';
+    fb.onclick=function(){cancel=true;clearTimeout(tm);p.textContent='Link guardado. Toque em Compartilhar → Adicionar à Tela de Início.';fb.style.display='none';};
+    bt.parentNode.appendChild(fb);tick();
+  }
 }else{document.getElementById('cfg').style.display='block';}
 </script>
 </body>
