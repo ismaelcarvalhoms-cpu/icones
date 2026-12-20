@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DESKTOP RBK</title>
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" href="favicon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DESKTOP RBK">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1620">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1620;color:#e8eef3;font-family:-apple-system,system-ui,sans-serif;padding:20px;box-sizing:border-box}
+.c{max-width:420px;width:100%;text-align:center}
+img{width:96px;height:96px;border-radius:22px}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #345;background:#13222e;color:#fff;font-size:16px;margin:12px 0}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#ef8a4b;color:#0b1620;font-size:17px;font-weight:700}
+p{color:#9db0be;font-size:14px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="c" id="c">
+<img src="favicon.png" alt="">
+<h2>DESKTOP RBK</h2>
+<div id="cfg" style="display:none">
+<p>Cole aqui o link do seu DESKTOP RBK (o que começa com https://script.google.com/macros/s/…). Depois toque em Continuar e, na tela que abrir, use Compartilhar → Adicionar à Tela de Início.</p>
+<input id="u" type="url" placeholder="https://script.google.com/macros/s/…" autocapitalize="off" autocorrect="off">
+<button onclick="go()">Continuar</button>
+</div>
+<p id="abrindo" style="display:none">Abrindo…</p>
+</div>
+<script>
+var q=new URLSearchParams(location.search),u=q.get('u');
+function ok(x){return /^https:\/\/script\.google\.com\/macros\/s\/[^\s]+$/.test(x||'');}
+function go(){var v=document.getElementById('u').value.trim();if(!ok(v)){alert('Link inválido. Cole o link do DESKTOP RBK.');return;}
+location.href=location.pathname+'?u='+encodeURIComponent(v);}
+if(ok(u)){
+  // dentro do app instalado, abre direto; no Safari, espera um instante para dar tempo de adicionar à tela de início
+  var standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  if(standalone){document.getElementById('abrindo').style.display='block';location.replace(u);}
+  else{document.getElementById('cfg').style.display='block';document.getElementById('u').value=u;
+    document.querySelector('#cfg p').textContent='Link guardado. Agora toque em Compartilhar → Adicionar à Tela de Início (aparecerá o ícone iM).';
+    document.querySelector('#cfg button').textContent='Abrir agora';document.querySelector('#cfg button').onclick=function(){location.href=u;};}
+}else{document.getElementById('cfg').style.display='block';}
+</script>
+</body>
+</html>
