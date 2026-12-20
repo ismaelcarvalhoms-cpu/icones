@@ -41,9 +41,9 @@ if(ok(u)){
   if(standalone||q.get('go')==='1'){document.getElementById('abrindo').style.display='block';location.replace(u);}
   else{
     document.getElementById('cfg').style.display='block';document.getElementById('u').value=u;
-    var p=document.querySelector('#cfg p'),bt=document.querySelector('#cfg button'),n=4,cancel=false,tm;
+    var p=document.querySelector('#cfg p'),bt=document.querySelector('#cfg button'),n=1,cancel=false,tm;
     function ir(){location.replace(u);}
-    function tick(){if(cancel)return;if(n<=0){ir();return;}p.textContent='Abrindo o DESKTOP em '+n+'… (para criar o atalho, toque em "Ficar aqui")';n--;tm=setTimeout(tick,1000);}
+    function tick(){if(cancel||q.get('fica')==='1'){if(!cancel)fb.onclick();return;}if(n<=0){ir();return;}p.textContent='Abrindo o DESKTOP em '+n+'… (para criar o atalho, toque em "Ficar aqui")';n--;tm=setTimeout(tick,1000);}
     bt.textContent='Abrir agora';bt.onclick=ir;
     var fb=document.createElement('button');fb.textContent='Ficar aqui (criar atalho)';fb.style.cssText='margin-top:10px;background:#13222e;color:#e8eef3;border:1px solid #345';
     fb.onclick=function(){cancel=true;clearTimeout(tm);p.textContent='Link guardado. Toque em Compartilhar → Adicionar à Tela de Início.';fb.style.display='none';};
